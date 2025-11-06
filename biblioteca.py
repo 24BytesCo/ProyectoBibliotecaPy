@@ -2,7 +2,7 @@
 
 from libro import Libro
 from usuario import Usuario
-from arbol_binario import ArbolBinarioBusqueda
+from arbolBinarioBusqueda import ArbolBinarioBusqueda
 
 class Biblioteca:
     """

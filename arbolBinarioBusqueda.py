@@ -1,4 +1,4 @@
-from nodo import NodoArbol
+from nodoArbol import NodoArbol
 
 class ArbolBinarioBusqueda:
     """

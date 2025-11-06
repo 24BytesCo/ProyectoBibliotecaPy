@@ -1,35 +1,53 @@
-# 📚 Proyecto: Sistema de Gestión de Biblioteca
+# Proyecto: Sistema de Gestion de Biblioteca
 
 Este es un prototipo funcional de un sistema para gestionar los libros y usuarios de una biblioteca, desarrollado como parte del curso de Estructura de Datos.
 
-## ✨ Características
+## Caracteristicas
 
-El sistema actualmente permite:
--   Registrar nuevos libros y usuarios de forma interactiva.
--   Prestar y devolver libros.
--   **Sistema de lista de espera** para libros no disponibles.
--   Ver el catálogo completo de libros y su disponibilidad.
--   Ver la lista de usuarios registrados.
--   Todo a través de una interfaz de consola.
+- Registrar nuevos libros y usuarios de forma interactiva.
+- Validacion de IDs al registrar (evita duplicados).
+- Prestar y devolver libros.
+- Sistema de lista de espera para libros no disponibles.
+- Ver el catalogo completo de libros y su disponibilidad.
+- Ver la lista de usuarios registrados.
+- Todo a traves de una interfaz de consola.
 
-## 🧠 Estructuras de Datos Utilizadas
+## Estructuras de Datos Utilizadas
 
-Este proyecto implementa las siguientes estructuras de datos lineales para resolver problemas específicos:
+Este proyecto implementa las siguientes estructuras de datos para resolver necesidades especificas:
 
--   **Listas (`list`)**: Se utilizan como la estructura principal para almacenar colecciones dinámicas de datos.
-    -   **Catálogo de Libros**: Una lista que contiene todos los objetos `Libro` de la biblioteca.
-    -   **Registro de Usuarios**: Una lista que contiene todos los objetos `Usuario`.
-    -   **Libros Prestados**: Cada objeto `Usuario` tiene su propia lista para gestionar los libros que tiene en su poder.
+- Arbol Binario de Busqueda (ABB): Estructura principal para el Catalogo de Libros y el Registro de Usuarios.
+  - Claves: `id_libro` para libros y `id_usuario` para usuarios.
+  - Beneficio: inserciones y busquedas en O(log n) en promedio.
+  - Recorrido inorden para listar elementos ordenados por ID.
 
--   **Colas (`collections.deque`)**: Se utiliza para gestionar las listas de espera de los libros que no están disponibles.
-    -   **Lista de Espera**: Cada objeto `Libro` tiene una cola que almacena a los usuarios interesados. Esto garantiza un sistema justo de préstamos bajo el principio **FIFO** (First-In, First-Out), donde el primer usuario en pedir el libro es el primero en recibirlo cuando se devuelve.
+- Listas (`list`): Se mantienen para datos locales por entidad.
+  - Libros Prestados: Cada `Usuario` conserva una lista con los libros en su poder.
 
-## 🚀 Cómo Ejecutar
+- Colas (`collections.deque`): Gestionan las listas de espera de libros no disponibles.
+  - Lista de Espera: FIFO. El primero en solicitar es el primero en recibir tras una devolucion.
 
-1.  Asegúrate de tener Python instalado.
-2.  Clona o descarga este repositorio.
-3.  Abre una terminal en la carpeta del proyecto.
-4.  Ejecuta el siguiente comando:
-    ```bash
-    python main.py
-    ```
+## Cambios recientes y motivos
+
+- Se añade clase `NodoArbol` para representar nodos de un ABB.
+  - Por que: encapsula clave y datos, y simplifica enlaces izquierda/derecha.
+
+- Se implementa `ArbolBinarioBusqueda` con `insertar`, `buscar` y `recorrido_inorden`.
+  - Por que: habilita operaciones eficientes y listados ordenados por clave.
+
+- Se reemplazan listas por ABB en `Biblioteca` para catalogo y usuarios.
+  - Por que: mejora la eficiencia de busqueda/validacion a O(log n) y mantiene escalabilidad con mas registros.
+
+- Se actualiza la carga de datos inicial y la validacion al registrar libros/usuarios.
+  - Por que: evita IDs duplicados y deja el sistema listo para usar al iniciar.
+
+## Como Ejecutar
+
+1. Asegurate de tener Python instalado.
+2. Clona o descarga este repositorio.
+3. Abre una terminal en la carpeta del proyecto.
+4. Ejecuta:
+   ```bash
+   python main.py
+   ```
+
