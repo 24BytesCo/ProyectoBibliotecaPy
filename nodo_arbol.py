@@ -12,3 +12,4 @@ class NodoArbol:
     def __repr__(self) -> str:
         # Depuración
         return f"Nodo(Clave: {self.clave}, Datos: {self.datos.nombre if hasattr(self.datos, 'nombre') else self.datos.titulo})"
+

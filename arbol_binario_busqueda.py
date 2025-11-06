@@ -1,4 +1,4 @@
-from nodoArbol import NodoArbol
+from nodo_arbol import NodoArbol
 
 class ArbolBinarioBusqueda:
     """
@@ -67,5 +67,6 @@ class ArbolBinarioBusqueda:
         """Lógica recursiva para el recorrido (Izquierda, Raíz, Derecha)."""
         if nodo:
             self._inorden_recursivo(nodo.izquierda, resultado)
-            resultado.append(nodo.datos) # Agregamos el objeto (Libro/Usuario)
+            resultado.append(nodo.datos)  # Agregamos el objeto (Libro/Usuario)
             self._inorden_recursivo(nodo.derecha, resultado)
+
